@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ed">
+    <title>My Profile | The Photocard Club</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="The Photocard Club, profile">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="4" width="18" height="24" rx="3" transform="rotate(-9 16 16)" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M16 21s-5-3-5-6.1a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7C21 18 16 21 16 21Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">the photocard <em>club</em><span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#profile" aria-current="page">My profile</a>
+      </nav>
+      <span class="header-note">a little space for your favorites <span aria-hidden="true">♡</span></span>
+    </header>
+
+    <main id="profile" class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> YOUR LITTLE CORNER OF THE INTERNET</p>
+          <h1>My profile<span class="heading-dot">.</span></h1>
+          <p class="page-intro">A little space that’s all about you and your favorites.</p>
+        </div>
+        <span class="heading-doodle" aria-hidden="true">✳</span>
+      </div>
+
+      <section class="profile-card" aria-labelledby="profile-title">
+        <div class="profile-card-pattern" aria-hidden="true">✳</div>
+        <div class="avatar" role="img" aria-label="Empty profile picture">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 52c1.9-10 8.5-15 18-15s16.1 5 18 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="avatar-sparkle" aria-hidden="true">✦</span>
+        </div>
+        <div class="profile-copy">
+          <p class="section-kicker">GET TO KNOW ME <span aria-hidden="true">✦</span></p>
+          <h2 id="profile-title">Your name</h2>
+          <p class="username">@yourusername</p>
+          <p class="profile-description">Welcome to your collector’s corner <span aria-hidden="true">♡</span></p>
+        </div>
+        <div class="profile-stamp" aria-hidden="true">
+          <span>MADE FOR</span>
+          <strong>♡</strong>
+          <span>COLLECTORS</span>
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span>THE THINGS I LOVE</span>
+        <span class="divider-line"></span>
+        <span aria-hidden="true">✦</span>
+      </div>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-header">
+          <div>
+            <p class="section-kicker">A LITTLE LOVE FOR YOUR FAVORITES <span aria-hidden="true">✦</span></p>
+            <h2 id="gallery-title">My bias gallery<span class="heading-dot">.</span></h2>
+            <p class="gallery-description">Save a special spot for the members you adore.</p>
+          </div>
+          <div class="gallery-flower" aria-hidden="true">✿</div>
+        </div>
+        <div id="bias-gallery" class="bias-grid"></div>
+        <div class="gallery-footer">
+          <p><span aria-hidden="true">♡</span> A collection of your favorite people</p>
+          <span>CURATED BY YOU <span aria-hidden="true">✦</span></span>
+        </div>
+      </section>
+      <p class="page-footer">made with love, for your collection <span aria-hidden="true">♡</span></p>
+    </main>
+
+    <dialog id="bias-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">YOUR FAVORITE PEOPLE <span aria-hidden="true">✦</span></p>
+          <h2 id="dialog-title">Choose your biases<span class="heading-dot">.</span></h2>
+        </div>
+        <button class="close-button" id="close-dialog" type="button" aria-label="Close bias selector">×</button>
+      </div>
+      <p id="dialog-description">Choose as many TNT members as you’d like.</p>
+      <form id="bias-form">
+        <fieldset>
+          <legend class="sr-only">TNT members</legend>
+          <div id="member-options" class="member-options"></div>
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="button" class="cancel-button" id="cancel-dialog">Cancel</button>
+          <button type="submit" class="save-button">Save my biases <span aria-hidden="true">♡</span></button>
+        </div>
+      </form>
+    </dialog>
+    <p id="storage-message" class="storage-message" role="status" hidden></p>
+  </body>
+</html>
