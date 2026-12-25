@@ -21,6 +21,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#photocards">Photocards</a>
         <a class="nav-link" href="#profile" aria-current="page">My Profile</a>
       </nav>
       <span class="header-note">a little space for your favorites <span aria-hidden="true">♡</span></span>
@@ -91,6 +92,60 @@
         <div id="bias-gallery" class="bias-grid"></div>
       </section>
       <p class="page-footer">Happy collecting!<span aria-hidden="true"></span></p>
+    </main>
+
+    <main id="photocards" class="page" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> THE PHOTOCARD DATABASE</p>
+          <h1>Photocards<span class="heading-dot">.</span></h1>
+          <p class="page-intro">Explore Teens in Time photocards.</p>
+        </div>
+        <span class="heading-doodle" aria-hidden="true">✳</span>
+      </div>
+      <section class="photocard-browser" aria-labelledby="browse-title">
+        <div class="browse-intro">
+          <div>
+            <p class="section-kicker">FIND YOUR FAVORITES <span aria-hidden="true">✦</span></p>
+            <h2 id="browse-title">Explore the collection<span class="heading-dot">.</span></h2>
+          </div>
+          <span aria-hidden="true">✿</span>
+        </div>
+        <p class="catalog-note">These are example cards. Album, era, and type names are placeholders.</p>
+        <form id="photocard-filters" role="search">
+          <label class="sr-only" for="photocard-search">Search photocards</label>
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="photocard-search" type="search" placeholder="Search photocards, members, albums..."></div>
+          <div class="filter-row">
+            <label><span>Member</span><select id="filter-member"><option value="">All members</option></select></label>
+            <label><span>Album</span><select id="filter-album"><option value="">All albums</option></select></label>
+            <label><span>Era</span><select id="filter-era"><option value="">All eras</option></select></label>
+            <label><span>Type</span><select id="filter-type"><option value="">All types</option></select></label>
+          </div>
+          <div class="filter-actions">
+            <span id="filter-count">0 filters applied</span>
+            <button type="reset" class="clear-filters">Clear filters</button>
+          </div>
+        </form>
+      </section>
+      <section class="photocard-results" aria-label="Photocard results">
+        <div class="results-heading">
+          <p id="results-count" role="status" aria-live="polite"></p>
+          <label class="sort-control" for="photocard-sort">Sort
+            <select id="photocard-sort">
+              <option value="number-asc">Card number: low to high</option>
+              <option value="number-desc">Card number: high to low</option>
+              <option value="album">Album: A to Z</option>
+            </select>
+          </label>
+        </div>
+        <div id="photocard-grid" class="photocard-grid"></div>
+        <div id="photocard-empty" class="home-empty" hidden>
+          <span aria-hidden="true">♡</span>
+          <p>No photocards found.</p>
+          <small>Try another search or clear your filters.</small>
+        </div>
+      </section>
+      <p class="page-footer">Happy collecting!</p>
     </main>
 
     <main id="home" class="page" hidden>
@@ -174,6 +229,28 @@
           <button type="submit" class="save-button" id="save-profile">Save Profile <span aria-hidden="true"></span></button>
         </div>
       </form>
+    </dialog>
+    <dialog id="photocard-dialog" aria-labelledby="photocard-detail-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">PHOTOCARD DETAILS <span aria-hidden="true">✦</span></p>
+          <h2 id="photocard-detail-title"></h2>
+        </div>
+        <button class="close-button" id="close-photocard-dialog" type="button" aria-label="Close photocard details">×</button>
+      </div>
+      <div class="photocard-detail">
+        <img id="detail-image" alt="">
+        <div>
+          <p id="detail-member" class="detail-member"></p>
+          <p id="detail-id" class="detail-id"></p>
+          <dl class="detail-list">
+            <div><dt>Album</dt><dd id="detail-album"></dd></div>
+            <div><dt>Era</dt><dd id="detail-era"></dd></div>
+            <div><dt>Type</dt><dd id="detail-type"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="detail-note">Example card details are placeholders. Collection and wishlist tracking are coming soon.</p>
     </dialog>
     <p id="storage-message" class="storage-message" role="status" hidden></p>
   </body>

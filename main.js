@@ -271,16 +271,124 @@ for (const input of visibilityOptions) {
 }
 
 function renderPage() {
-  const currentPage = location.hash === "#home" ? "home" : "profile";
-  document.querySelector("#home").hidden = currentPage !== "home";
-  document.querySelector("#profile").hidden = currentPage !== "profile";
+  const pageTitles = { home: "Home", profile: "My Profile", photocards: "Photocards" };
+  const requestedPage = location.hash.slice(1);
+  const currentPage = ["home", "profile", "photocards"].includes(requestedPage) ? requestedPage : "profile";
+  for (const page of document.querySelectorAll("main.page")) {
+    page.hidden = page.id !== currentPage;
+  }
   for (const link of document.querySelectorAll(".nav-link")) {
     if (link.hash === `#${currentPage}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  document.title = `${currentPage === "home" ? "Home" : "My Profile"} | Teens in Topia`;
+  document.title = `${pageTitles[currentPage]} | Teens in Topia`;
 }
 
 window.addEventListener("hashchange", renderPage);
 renderProfile();
 renderPage();
+
+const photocards = [
+  { id: "TIT-001", title: "Example photocard 01", member: "song-yaxuan", album: "Album 01", era: "Era 01", type: "Type 01", image: "photocards/syx/example-1.jpg" },
+  { id: "TIT-002", title: "Example photocard 02", member: "song-yaxuan", album: "Album 02", era: "Era 02", type: "Type 02", image: "photocards/syx/example-2.jpg" },
+  { id: "TIT-003", title: "Example photocard 03", member: "song-yaxuan", album: "Album 01", era: "Era 02", type: "Type 03", image: "photocards/syx/example-3.jpg" }
+];
+const photocardFilters = document.querySelector("#photocard-filters");
+const photocardSearch = document.querySelector("#photocard-search");
+const filterMember = document.querySelector("#filter-member");
+const filterAlbum = document.querySelector("#filter-album");
+const filterEra = document.querySelector("#filter-era");
+const filterType = document.querySelector("#filter-type");
+const photocardSort = document.querySelector("#photocard-sort");
+const photocardGrid = document.querySelector("#photocard-grid");
+const photocardDialog = document.querySelector("#photocard-dialog");
+
+function addFilterOption(select, value, label) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  select.append(option);
+}
+
+for (const member of members) addFilterOption(filterMember, member.id, member.name);
+for (const [select, key] of [[filterAlbum, "album"], [filterEra, "era"], [filterType, "type"]]) {
+  for (const value of [...new Set(photocards.map((card) => card[key]))].sort()) {
+    addFilterOption(select, value, value);
+  }
+}
+
+function showPhotocard(card) {
+  const member = members.find((item) => item.id === card.member);
+  const image = document.querySelector("#detail-image");
+  image.src = card.image;
+  image.alt = `${member.name}, ${card.title}`;
+  document.querySelector("#photocard-detail-title").textContent = card.title;
+  document.querySelector("#detail-member").textContent = member.name;
+  document.querySelector("#detail-id").textContent = `Photocard ID: ${card.id}`;
+  document.querySelector("#detail-album").textContent = card.album;
+  document.querySelector("#detail-era").textContent = card.era;
+  document.querySelector("#detail-type").textContent = card.type;
+  photocardDialog.showModal();
+}
+
+function renderPhotocards() {
+  const query = photocardSearch.value.trim().toLocaleLowerCase();
+  const matching = photocards.filter((card) => {
+    const member = members.find((item) => item.id === card.member);
+    const searchable = [card.title, card.id, member.name, card.album, card.era, card.type].join(" ").toLocaleLowerCase();
+    return searchable.includes(query) &&
+      (!filterMember.value || card.member === filterMember.value) &&
+      (!filterAlbum.value || card.album === filterAlbum.value) &&
+      (!filterEra.value || card.era === filterEra.value) &&
+      (!filterType.value || card.type === filterType.value);
+  });
+  matching.sort((a, b) => {
+    if (photocardSort.value === "number-desc") return b.id.localeCompare(a.id);
+    if (photocardSort.value === "album") return a.album.localeCompare(b.album) || a.id.localeCompare(b.id);
+    return a.id.localeCompare(b.id);
+  });
+
+  const filterCount = [query, filterMember.value, filterAlbum.value, filterEra.value, filterType.value].filter(Boolean).length;
+  document.querySelector("#filter-count").textContent = `${filterCount} ${filterCount === 1 ? "filter" : "filters"} applied`;
+  document.querySelector("#results-count").textContent = `Showing ${matching.length} ${matching.length === 1 ? "photocard" : "photocards"}`;
+  document.querySelector("#photocard-empty").hidden = matching.length > 0;
+  photocardGrid.replaceChildren();
+
+  for (const card of matching) {
+    const member = members.find((item) => item.id === card.member);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "photocard-item";
+    const image = document.createElement("img");
+    image.src = card.image;
+    image.alt = "";
+    const name = document.createElement("span");
+    name.className = "photocard-member";
+    name.textContent = member.name;
+    const details = document.createElement("span");
+    details.className = "photocard-meta";
+    details.textContent = `${card.album} · ${card.title}`;
+    button.append(image, name, details);
+    button.addEventListener("click", () => showPhotocard(card));
+    photocardGrid.append(button);
+  }
+}
+
+photocardFilters.addEventListener("input", renderPhotocards);
+photocardFilters.addEventListener("change", renderPhotocards);
+photocardFilters.addEventListener("submit", (event) => event.preventDefault());
+photocardFilters.addEventListener("reset", (event) => {
+  event.preventDefault();
+  photocardSearch.value = "";
+  for (const select of [filterMember, filterAlbum, filterEra, filterType]) select.value = "";
+  renderPhotocards();
+});
+photocardSort.addEventListener("change", renderPhotocards);
+document.querySelector("#close-photocard-dialog").addEventListener("click", () => photocardDialog.close());
+photocardDialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    photocardDialog.close();
+  }
+});
+renderPhotocards();

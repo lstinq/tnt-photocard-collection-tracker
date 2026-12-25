@@ -10,3 +10,7 @@ the current browser's local storage and do not sync across devices. Visibility
 is only a preference: profiles are not shared and privacy controls are not
 enforced. Collection and wishlist tracking are not available yet, so the
 dashboard and profile counts are placeholders.
+
+The Photocards tab contains three example Song Yaxuan cards. Album, era, and
+type values are placeholders. Search, filters, and sorting work on these examples;
+clear filters also clears the search but keeps the selected sort order.
