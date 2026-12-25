@@ -10,7 +10,7 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Teens in Topia, profile">
+      <a class="brand" href="#home" aria-label="Teens in Topia, home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
             <rect x="7" y="4" width="18" height="24" rx="3" transform="rotate(-9 16 16)" stroke="currentColor" stroke-width="1.7"/>
@@ -20,6 +20,7 @@
         <span class="brand-name">teens in <em>topia</em><span class="brand-dot">.</span></span>
       </a>
       <nav aria-label="Main navigation">
+        <a class="nav-link" href="#home">Home</a>
         <a class="nav-link" href="#profile" aria-current="page">My Profile</a>
       </nav>
       <span class="header-note">a little space for your favorites <span aria-hidden="true">♡</span></span>
@@ -38,7 +39,8 @@
       <section class="profile-card" aria-labelledby="profile-title">
         <div class="profile-card-pattern" aria-hidden="true">✳</div>
         <div class="avatar" role="img" aria-label="Empty profile picture">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <img id="profile-image" alt="" hidden>
+          <svg id="avatar-placeholder" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
             <path d="M14 52c1.9-10 8.5-15 18-15s16.1 5 18 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
@@ -48,12 +50,26 @@
           <p class="section-kicker">GET TO KNOW ME <span aria-hidden="true">✦</span></p>
           <h2 id="profile-title">Name</h2>
           <p class="username">@yourusername</p>
-          <p class="profile-description">Welcome to your collector’s corner <span aria-hidden="true">♡</span></p>
+          <p class="profile-description" id="profile-bio">Welcome to your collector’s corner ♡</p>
         </div>
-        <div class="profile-stamp" aria-hidden="true">
-          <span>MADE FOR</span>
-          <strong>♡</strong>
-          <span>COLLECTORS</span>
+        <button id="edit-profile" class="outline-button edit-profile" type="button">Edit profile <span aria-hidden="true">✎</span></button>
+      </section>
+
+      <section class="profile-details" aria-labelledby="visibility-title">
+        <div class="visibility">
+          <p class="section-kicker">YOUR SPACE, YOUR CHOICE <span aria-hidden="true">✦</span></p>
+          <h2 id="visibility-title">Profile visibility<span class="heading-dot">.</span></h2>
+          <p class="visibility-note">Saved on this device only. Sharing and privacy controls are not available yet.</p>
+          <fieldset class="visibility-options">
+            <legend class="sr-only">Profile visibility preference</legend>
+            <label><input type="radio" name="visibility" value="private"> <span><strong>Private</strong><small>Prefer to keep my profile to myself</small></span></label>
+            <label><input type="radio" name="visibility" value="public"> <span><strong>Public</strong><small>Prefer to share my profile with other fans</small></span></label>
+          </fieldset>
+        </div>
+        <div class="profile-stats" aria-label="Your collection overview">
+          <div class="stat-card"><span class="stat-icon" aria-hidden="true">♡</span><h3>Wishlist</h3><strong>—</strong><p>Cards wanted</p></div>
+          <div class="stat-card"><span class="stat-icon" aria-hidden="true">▤</span><h3>Collection</h3><strong>—</strong><p>Cards owned</p></div>
+          <p class="stats-note">Collection tracking is coming soon.</p>
         </div>
       </section>
 
@@ -77,6 +93,42 @@
       <p class="page-footer">made with love, for your collection <span aria-hidden="true">♡</span></p>
     </main>
 
+    <main id="home" class="page" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> YOUR PERSONAL PHOTOCARD SPACE</p>
+          <h1>Home<span class="heading-dot">.</span></h1>
+          <p class="page-intro">All your favorite things, in one little place.</p>
+        </div>
+        <span class="heading-doodle" aria-hidden="true">✳</span>
+      </div>
+      <section class="home-welcome" aria-labelledby="welcome-title">
+        <p class="section-kicker">YOUR PERSONAL PHOTOCARD DATABASE <span aria-hidden="true">✦</span></p>
+        <h2 id="welcome-title">Welcome back<span class="heading-dot">.</span></h2>
+        <p>Keep track of every card in your collection.</p>
+        <span class="welcome-flower" aria-hidden="true">✿</span>
+      </section>
+      <section class="home-section" aria-labelledby="collection-title">
+        <div class="home-section-heading"><div><p class="section-kicker">THE LITTLE DETAILS <span aria-hidden="true">✦</span></p><h2 id="collection-title">Your collection<span class="heading-dot">.</span></h2></div></div>
+        <div class="dashboard-stats">
+          <div class="dashboard-stat"><strong>—</strong><span>Owned</span></div>
+          <div class="dashboard-stat"><strong>—</strong><span>Wishlist</span></div>
+          <div class="dashboard-stat"><strong>—</strong><span>Duplicates</span></div>
+          <div class="dashboard-stat"><strong>—</strong><span>Completed</span></div>
+        </div>
+        <p class="home-note">Your collection stats will appear here when tracking is available.</p>
+      </section>
+      <section class="home-section" aria-labelledby="recent-title">
+        <div class="home-section-heading"><div><p class="section-kicker">FRESHLY COLLECTED <span aria-hidden="true">✦</span></p><h2 id="recent-title">Recently added<span class="heading-dot">.</span></h2></div></div>
+        <div class="home-empty"><span aria-hidden="true">♡</span><p>Your recently added photocards will appear here.</p><small>Collection tracking is coming soon.</small></div>
+      </section>
+      <section class="home-section" aria-labelledby="wishlist-title">
+        <div class="home-section-heading"><div><p class="section-kicker">SAVED FOR SOMEDAY <span aria-hidden="true">✦</span></p><h2 id="wishlist-title">Your wishlist<span class="heading-dot">.</span></h2></div></div>
+        <div class="wishlist-empty"><span aria-hidden="true">♡</span><div><strong>Your wishlist is waiting</strong><p>Wishlist tracking is coming soon.</p></div></div>
+      </section>
+      <p class="page-footer">made with love, for your collection <span aria-hidden="true">♡</span></p>
+    </main>
+
     <dialog id="bias-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
       <div class="dialog-heading">
         <div>
@@ -94,6 +146,33 @@
         <div class="dialog-actions">
           <button type="button" class="cancel-button" id="cancel-dialog">Cancel</button>
           <button type="submit" class="save-button">Save my biases <span aria-hidden="true">♡</span></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="profile-dialog" aria-labelledby="edit-profile-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">MAKE IT YOURS <span aria-hidden="true">✦</span></p>
+          <h2 id="edit-profile-title">Edit your profile<span class="heading-dot">.</span></h2>
+        </div>
+        <button class="close-button" id="close-profile-dialog" type="button" aria-label="Close profile editor">×</button>
+      </div>
+      <form id="profile-form" class="profile-form">
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="displayName" maxlength="60" required>
+        <label for="profile-username">Username</label>
+        <input id="profile-username" name="username" maxlength="30" required pattern="[A-Za-z0-9_]+" aria-describedby="username-hint">
+        <small id="username-hint">Letters, numbers, and underscores only.</small>
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" maxlength="200" rows="3"></textarea>
+        <label for="picture">Profile picture</label>
+        <input id="picture" name="picture" type="file" accept="image/*" aria-describedby="picture-hint">
+        <small id="picture-hint">Choose an image up to 2 MB. It stays in this browser.</small>
+        <label class="remove-picture"><input type="checkbox" id="remove-picture"> Remove current picture</label>
+        <p id="profile-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="cancel-button" id="cancel-profile-dialog">Cancel</button>
+          <button type="submit" class="save-button" id="save-profile">Save profile <span aria-hidden="true">♡</span></button>
         </div>
       </form>
     </dialog>
