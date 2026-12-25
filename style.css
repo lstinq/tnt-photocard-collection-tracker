@@ -208,6 +208,36 @@ button.bias-card:hover { background: #f6dfeb; border-color: var(--outline); }
 .detail-list dt { font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: .1em; }
 .detail-list dd { margin: 0; font-size: 13px; }
 .detail-note { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid rgba(213, 74, 143, .2); }
+.detail-wishlist-button { display: block; margin: 14px 0 10px; white-space: normal; }
+.detail-wishlist-button:disabled, .account-button:disabled, .wishlist-remove:disabled { opacity: .6; cursor: not-allowed; }
+.wishlist-link { display: inline-block; margin-top: 8px; color: inherit; font-size: 11px; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+.account-panel { padding: 30px 36px; border: 1px solid rgba(213, 74, 143, .18); border-radius: 14px; }
+.account-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.account-heading h2 { margin: 0 0 12px; font-size: 30px; }
+.account-panel p { font-size: 12px; line-height: 1.5; }
+.account-privacy { opacity: .85; }
+.account-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.account-form label { display: grid; gap: 7px; font-size: 11px; font-weight: bold; }
+.account-form input { width: 100%; min-width: 0; min-height: 42px; padding: 10px; border: 1px solid rgba(213, 74, 143, .35); border-radius: 6px; background: var(--cream); color: var(--ink); }
+.account-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.account-form .account-actions { grid-column: 1 / -1; }
+.account-button { padding: 11px 15px; border: 1px solid var(--outline); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; }
+#backend-settings { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(213, 74, 143, .2); }
+#backend-settings summary { cursor: pointer; font-size: 12px; font-weight: bold; }
+#backend-settings p { margin: 12px 0; }
+#backend-form button { justify-self: start; }
+.wishlist-message { margin: 14px 0 0; font-size: 12px; font-weight: bold; line-height: 1.5; }
+.wishlist-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.wishlist-browser { margin-top: 36px; }
+.wishlist-browser .search-wrap { margin-top: 22px; }
+.wishlist-filter-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wishlist-item { min-width: 0; }
+.wishlist-item .photocard-item { width: 100%; }
+.wishlist-remove { margin-top: 12px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 11px; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .header-note { display: none; }
+}
 
 dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 32px; border: 1px solid rgba(213, 74, 143, .25); border-radius: 14px; background: var(--cream); color: var(--ink); }
 dialog::backdrop { background: rgba(85, 38, 61, .45); }
@@ -278,6 +308,13 @@ fieldset { margin: 0; padding: 0; border: 0; }
   .photocard-member { font-size: 16px; }
   .photocard-meta { font-size: 11px; }
   .results-heading { flex-wrap: wrap; }
+  .account-panel { padding: 25px 20px; }
+  .account-heading { flex-wrap: wrap; }
+  .account-heading h2 { font-size: 26px; }
+  .account-form { grid-template-columns: 1fr; }
+  .wishlist-stats { gap: 9px; }
+  .wishlist-stats .dashboard-stat { padding: 14px 10px; }
+  .wishlist-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 380px) {
   .profile-card { gap: 17px; padding: 25px 18px; }
@@ -288,4 +325,6 @@ fieldset { margin: 0; padding: 0; border: 0; }
   .member-options { grid-template-columns: repeat(2, 1fr); }
   .photocard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photocard-detail { gap: 16px; }
+  .site-header nav { gap: 14px; }
+  .nav-link { font-size: 11px; }
 }

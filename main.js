@@ -271,9 +271,9 @@ for (const input of visibilityOptions) {
 }
 
 function renderPage() {
-  const pageTitles = { home: "Home", profile: "My Profile", photocards: "Photocards" };
+  const pageTitles = { home: "Home", profile: "My Profile", photocards: "Photocards", wishlist: "Wishlist" };
   const requestedPage = location.hash.slice(1);
-  const currentPage = ["home", "profile", "photocards"].includes(requestedPage) ? requestedPage : "profile";
+  const currentPage = ["home", "profile", "photocards", "wishlist"].includes(requestedPage) ? requestedPage : "profile";
   for (const page of document.querySelectorAll("main.page")) {
     page.hidden = page.id !== currentPage;
   }
@@ -328,6 +328,7 @@ function showPhotocard(card) {
   document.querySelector("#detail-album").textContent = card.album;
   document.querySelector("#detail-era").textContent = card.era;
   document.querySelector("#detail-type").textContent = card.type;
+  document.dispatchEvent(new CustomEvent("photocard-selected", { detail: card.id }));
   photocardDialog.showModal();
 }
 

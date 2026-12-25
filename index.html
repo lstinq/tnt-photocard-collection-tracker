@@ -6,7 +6,10 @@
     <meta name="theme-color" content="#fff9ed">
     <title>My Profile | Teens in Topia</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+    <script src="supabase-config.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="wishlist.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -22,6 +25,7 @@
       <nav aria-label="Main navigation">
         <a class="nav-link" href="#home">Home</a>
         <a class="nav-link" href="#photocards">Photocards</a>
+        <a class="nav-link" href="#wishlist">Wishlist</a>
         <a class="nav-link" href="#profile" aria-current="page">My Profile</a>
       </nav>
       <span class="header-note">a little space for your favorites <span aria-hidden="true">♡</span></span>
@@ -68,7 +72,7 @@
           </fieldset>
         </div>
         <div class="profile-stats" aria-label="Your collection overview">
-          <div class="stat-card"><span class="stat-icon" aria-hidden="true">♡</span><h3>Wishlist</h3><strong>—</strong><p>Cards wanted</p></div>
+          <div class="stat-card"><span class="stat-icon" aria-hidden="true">♡</span><h3>Wishlist</h3><strong id="profile-wishlist-count">—</strong><p>Cards wanted</p><a class="wishlist-link" href="#wishlist">View wishlist</a></div>
           <div class="stat-card"><span class="stat-icon" aria-hidden="true">▤</span><h3>Collection</h3><strong>—</strong><p>Cards owned</p></div>
           <p class="stats-note">Collection tracking is coming soon.</p>
         </div>
@@ -92,6 +96,86 @@
         <div id="bias-gallery" class="bias-grid"></div>
       </section>
       <p class="page-footer">Happy collecting!<span aria-hidden="true"></span></p>
+    </main>
+
+    <main id="wishlist" class="page" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> SAVED FOR SOMEDAY</p>
+          <h1>My Wishlist<span class="heading-dot">.</span></h1>
+          <p class="page-intro">Keep your most-wanted photocards in one place.</p>
+        </div>
+        <span class="heading-doodle" aria-hidden="true">♡</span>
+      </div>
+
+      <section class="account-panel" aria-labelledby="account-title">
+        <div class="account-heading">
+          <div>
+            <p class="section-kicker">YOUR ACCOUNT <span aria-hidden="true">✦</span></p>
+            <h2 id="account-title">Your wishlist, just for you<span class="heading-dot">.</span></h2>
+          </div>
+          <div class="account-actions"><button type="button" class="outline-button" id="refresh-wishlist" hidden>Refresh</button><button type="button" class="outline-button" id="sign-out" hidden>Sign out</button></div>
+        </div>
+        <p id="account-status" role="status">Connecting to your account…</p>
+        <p class="account-privacy">Wishlist entries are private to your account. Sign out on shared devices.</p>
+        <form id="account-form" class="account-form" hidden>
+          <label>Email <input id="account-email" type="email" autocomplete="email" required></label>
+          <label>Password <input id="account-password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <div class="account-actions">
+            <button type="submit" class="save-button account-button">Sign in</button>
+            <button type="button" class="outline-button" id="sign-up">Create account</button>
+          </div>
+        </form>
+        <details id="backend-settings">
+          <summary>Supabase setup</summary>
+          <p>Enter your project's URL and public publishable (or legacy anon) key. Never enter a secret or service-role key.</p>
+          <form id="backend-form" class="account-form">
+            <label>Project URL <input id="backend-url" type="url" required placeholder="https://your-project.supabase.co"></label>
+            <label>Publishable or anon key <input id="backend-key" type="text" required autocomplete="off"></label>
+            <button type="submit" class="outline-button">Save connection</button>
+          </form>
+          <p>Run the setup SQL described in the README before signing in.</p>
+        </details>
+        <p id="wishlist-message" class="wishlist-message" role="alert" hidden></p>
+      </section>
+
+      <section class="wishlist-stats" aria-label="Wishlist statistics">
+        <div class="dashboard-stat"><strong id="wishlist-total">—</strong><span>Cards wanted</span></div>
+        <div class="dashboard-stat"><strong id="wishlist-members">—</strong><span>Members</span></div>
+        <div class="dashboard-stat"><strong id="wishlist-albums">—</strong><span>Albums</span></div>
+      </section>
+
+      <section class="photocard-browser wishlist-browser" aria-labelledby="wishlist-browse-title">
+        <div class="browse-intro">
+          <div><p class="section-kicker">YOUR FAVORITES <span aria-hidden="true">✦</span></p><h2 id="wishlist-browse-title">Find a photocard<span class="heading-dot">.</span></h2></div>
+          <span aria-hidden="true">✿</span>
+        </div>
+        <form id="wishlist-filters" role="search">
+          <label class="sr-only" for="wishlist-search">Search wishlist</label>
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="wishlist-search" type="search" placeholder="Search cards, members, albums..."></div>
+          <div class="filter-row wishlist-filter-row">
+            <label><span>Member</span><select id="wishlist-member"><option value="">All members</option></select></label>
+            <label><span>Album</span><select id="wishlist-album"><option value="">All albums</option></select></label>
+            <label><span>Type</span><select id="wishlist-type"><option value="">All types</option></select></label>
+          </div>
+          <div class="filter-actions"><span id="wishlist-filter-count">0 filters applied</span><button type="reset" class="clear-filters">Clear filters</button></div>
+        </form>
+      </section>
+      <section class="photocard-results" aria-label="Wishlist results">
+        <div class="results-heading">
+          <p id="wishlist-results-count" role="status"></p>
+          <label class="sort-control" for="wishlist-sort">Sort
+            <select id="wishlist-sort"><option value="number-asc">Card number: low to high</option><option value="number-desc">Card number: high to low</option><option value="album">Album: A to Z</option></select>
+          </label>
+        </div>
+        <div id="wishlist-grid" class="photocard-grid"></div>
+        <div id="wishlist-empty" class="home-empty">
+          <span aria-hidden="true">♡</span>
+          <p id="wishlist-empty-text">Sign in to see your wishlist.</p>
+          <a class="wishlist-link" href="#photocards">Explore photocards</a>
+        </div>
+      </section>
+      <p class="page-footer">Happy collecting!</p>
     </main>
 
     <main id="photocards" class="page" hidden>
@@ -167,7 +251,7 @@
         <div class="home-section-heading"><div><p class="section-kicker">SECTION HEADING <span aria-hidden="true">✦</span></p><h2 id="collection-title">Your Collection<span class="heading-dot"></span></h2></div></div>
         <div class="dashboard-stats">
           <div class="dashboard-stat"><strong>—</strong><span>Owned</span></div>
-          <div class="dashboard-stat"><strong>—</strong><span>Wishlist</span></div>
+          <div class="dashboard-stat"><strong id="home-wishlist-count">—</strong><span>Wishlist</span></div>
           <div class="dashboard-stat"><strong>—</strong><span>Duplicates</span></div>
           <div class="dashboard-stat"><strong>—</strong><span>Completed</span></div>
         </div>
@@ -179,7 +263,7 @@
       </section>
       <section class="home-section" aria-labelledby="wishlist-title">
         <div class="home-section-heading"><div><p class="section-kicker">SECTION HEADING <span aria-hidden="true">✦</span></p><h2 id="wishlist-title">Your Wishlist<span class="heading-dot"></span></h2></div></div>
-        <div class="wishlist-empty"><span aria-hidden="true">♡</span><div><strong>Your wishlist is waiting</strong><p>Wishlist tracking is coming soon.</p></div></div>
+        <div class="wishlist-empty"><span aria-hidden="true">♡</span><div><strong>Your wishlist</strong><p id="home-wishlist-summary">Sign in to see your wishlist.</p><a class="wishlist-link" href="#wishlist">View wishlist</a></div></div>
       </section>
       <p class="page-footer">Happy collecting!<span aria-hidden="true"></span></p>
     </main>
@@ -250,7 +334,10 @@
           </dl>
         </div>
       </div>
-      <p class="detail-note">Example card details are placeholders. Collection and wishlist tracking are coming soon.</p>
+      <p class="detail-note">Example card details are placeholders. Collection tracking is coming soon.</p>
+      <p id="detail-wishlist-message" class="wishlist-message" role="alert" hidden></p>
+      <button id="detail-wishlist-button" class="outline-button detail-wishlist-button" type="button" disabled>Sign in to add to wishlist</button>
+      <a class="wishlist-link" href="#wishlist" id="detail-account-link">Go to wishlist to sign in</a>
     </dialog>
     <p id="storage-message" class="storage-message" role="status" hidden></p>
   </body>
